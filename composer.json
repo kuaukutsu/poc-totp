@@ -1,0 +1,64 @@
+{
+  "name": "kuaukutsu/poc-totp",
+  "description": "Proof of Concept: TOTP",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Dmitriy Krivopalov",
+      "email": "dimarik82@gmail.com"
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/kuaukutsu/poc-totp/issues",
+    "source": "https://github.com/kuaukutsu/poc-totp"
+  },
+  "require": {
+    "php": "^8.3",
+    "paragonie/constant_time_encoding": "^3.1"
+  },
+  "require-dev": {
+    "buggregator/trap": "^1.15",
+    "infection/infection": "^0.32.4",
+    "phpstan/phpstan": "^2.0",
+    "phpunit/phpunit": "^12.5",
+    "rector/rector": "^2.0",
+    "roave/security-advisories": "dev-latest",
+    "friendsofphp/php-cs-fixer": "^3.88.2",
+    "vimeo/psalm": "^6.13"
+  },
+  "autoload": {
+    "psr-4": {
+      "kuaukutsu\\poc\\totp\\": "src"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "kuaukutsu\\poc\\totp\\tests\\": "tests"
+    }
+  },
+  "config": {
+    "platform": {
+      "php": "8.3.21"
+    },
+    "allow-plugins": {
+      "infection/extension-installer": true
+    },
+    "sort-packages": true
+  },
+  "scripts": {
+    "fix": [
+      "@fixcs",
+      "@rector"
+    ],
+    "check": [
+      "@psalm",
+      "@phpstan"
+    ],
+    "fixcs": "vendor/bin/php-cs-fixer fix --diff --verbose",
+    "rector": "vendor/bin/rector process",
+    "psalm": "vendor/bin/psalm --show-info --no-diff --no-cache",
+    "phpstan": "vendor/bin/phpstan analyze -c phpstan.neon"
+  },
+  "prefer-stable": true
+}

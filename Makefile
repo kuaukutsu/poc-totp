@@ -36,9 +36,8 @@ cr: ## composer require
 		composer require $(ARGS) --ignore-platform-reqs
 
 fix: ## run fix tools
-	docker run --init -it --rm -u ${USER} -v "$$(pwd):/app" -w /app \
-		composer:latest \
-		composer fix
+	- make fixcs
+	- make rector
 
 check: ## run analysis tools
 	docker run --init -it --rm -u ${USER} -v "$$(pwd):/app" -w /app \

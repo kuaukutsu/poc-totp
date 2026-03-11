@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace kuaukutsu\poc\totp;
 
-use InvalidArgumentException;
-
 interface TotpGenerator
 {
     /**
